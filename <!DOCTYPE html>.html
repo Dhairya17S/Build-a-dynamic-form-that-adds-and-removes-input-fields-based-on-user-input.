@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>📝 Dynamic Form</h2>
+    <form id="dynamicForm">
+      <div id="inputContainer">
+        <div class="input-group">
+          <input type="text" name="field[]" placeholder="Enter value" />
+          <button type="button" class="removeBtn" onclick="removeField(this)">❌</button>
+        </div>
+      </div>
+      <button type="button" class="addBtn" onclick="addField()">➕ Add Field</button>
+      <button type="submit" class="submitBtn">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    function addField() {
+      const container = document.getElementById("inputContainer");
+      const div = document.createElement("div");
+      div.className = "input-group";
+      div.innerHTML = `
+        <input type="text" name="field[]" placeholder="Enter value" />
+        <button type="button" class="removeBtn" onclick="removeField(this)">❌</button>
+      `;
+      container.appendChild(div);
+    }
+
+    function removeField(button) {
+      button.parentElement.remove();
+    }
+
+    document.getElementById("dynamicForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const values = Array.from(document.querySelectorAll("input[name='field[]']")).map(input => input.value);
+      alert("Submitted Values:\n" + values.join(", "));
+    });
+  </script>
+</body>
+</html>
